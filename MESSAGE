@@ -1,0 +1,30 @@
+===========================================================================
+$${PKGBASE} requires downloading model data after installation (~38GB total).
+
+Available models:
+  qwen    Qwen2.5-32B-Instruct Q4_K_M   (~18GB, 5 shards)
+  gemma   Gemma-4-31B-it Q4_K_M          (~19.6GB, single file)
+
+To download all models:
+
+    # llama-fetch-models
+
+To download a specific model:
+
+    # llama-fetch-models qwen
+    # llama-fetch-models gemma
+
+To check status:
+
+    # llama-fetch-models -c
+
+Models are placed in: ${PREFIX}/share/llama/models/
+
+Then configure /etc/rc.conf:
+
+    llama_server=YES
+    llama_server_host="0.0.0.0"
+    llama_server_model="${PREFIX}/share/llama/models/google_gemma-4-31B-it-Q4_K_M.gguf"
+
+Start with: /etc/rc.d/llama_server start
+===========================================================================
